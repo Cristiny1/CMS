@@ -3,8 +3,14 @@
     'use strict';
 
     // Auto-generate slug from name
-    const nameInput = document.getElementById('category-name') || document.getElementById('name');
-    const slugInput = document.getElementById('category-slug') || document.getElementById('slug');
+    const nameInput =
+        document.getElementById('category-name') ||
+        document.getElementById('category-name-field') ||
+        document.getElementById('name');
+    const slugInput =
+        document.getElementById('category-slug') ||
+        document.getElementById('category-slug-field') ||
+        document.getElementById('slug');
 
     if (nameInput && slugInput) {
         nameInput.addEventListener('input', function () {

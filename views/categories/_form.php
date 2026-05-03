@@ -1,6 +1,15 @@
+<?php
+$category = $category ?? null;
+$postCount = (int) ($postCount ?? 0);
+$replacementCategories = $replacementCategories ?? [];
+$redirectTo = $redirectTo ?? null;
+?>
+
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-xl-7 col-lg-9">
+
+            <?php require dirname(__DIR__) . '/partials/flash.php'; ?>
 
             <div class="card shadow-sm border-0">
                 <div class="row g-0">
@@ -37,6 +46,9 @@
                     <div class="col-lg-7 p-4 bg-white">
                         <form method="POST" action="<?= e($action) ?>">
                             <?= csrf_field() ?>
+                            <?php if (!empty($redirectTo)): ?>
+                                <input type="hidden" name="redirect_to" value="<?= e($redirectTo) ?>">
+                            <?php endif; ?>
 
                             <!-- CATEGORY NAME -->
                             <div class="mb-3">
@@ -90,3 +102,5 @@
         </div>
     </div>
 </div>
+
+<script src="<?= e(asset('js/categories.js')) ?>"></script>

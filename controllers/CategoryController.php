@@ -45,6 +45,7 @@ class CategoryController extends Controller
     {
         $this->view('categories/create', [
             'title' => 'Create Category',
+            'category' => null,
         ]);
         clear_old();
     }
@@ -77,7 +78,13 @@ class CategoryController extends Controller
             redirect('categories');
         }
 
-        redirect('categories?edit=' . (int) $id);
+        $this->view('categories/edit', [
+            'title' => 'Edit Category',
+            'category' => $category,
+            'postCount' => $this->posts->countByCategory((int) $id),
+            'replacementCategories' => $this->categories->otherCategories((int) $id),
+        ]);
+        clear_old();
     }
 
     public function update(string $id): void
