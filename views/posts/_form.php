@@ -6,21 +6,22 @@
     @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap');
 
     :root {
-        --ink:       #1a1a1a;
-        --ink-soft:  #5a5a5a;
-        --ink-muted: #9a9a9a;
-        --paper:     #faf9f7;
+        --ink:       #0f172a;
+        --ink-soft:  #475569;
+        --ink-muted: #94a3b8;
+        --paper:     #f8fafc;
         --surface:   #ffffff;
-        --rule:      #e8e4df;
-        --accent:    #c0392b;
-        --accent-dim:#f5e9e8;
-        --success:   #27ae60;
-        --warning:   #f39c12;
-        --info:      #3498db;
-        --radius:    8px;
-        --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-        --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
-        --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08);
+        --rule:      #e2e8f0;
+        --accent:    #6366f1;
+        --accent-strong: #4f46e5;
+        --accent-dim:#eef2ff;
+        --success:   #10b981;
+        --warning:   #f59e0b;
+        --info:      #06b6d4;
+        --radius:    12px;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
     }
 
     * {
@@ -37,6 +38,7 @@
         max-width: 1400px;
         margin: 0 auto;
         padding: 2rem;
+        color: var(--ink);
     }
 
     /* ── Sidebar Enhancements ── */
@@ -259,7 +261,7 @@
     .pe-textarea:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(192,57,43,.1);
+        box-shadow: 0 0 0 3px rgba(99,102,241,.12);
         transform: translateY(-1px);
     }
     
@@ -490,14 +492,14 @@
     }
     
     .pe-btn--primary {
-        background: var(--ink);
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
         color: #fff;
-        border-color: var(--ink);
+        border-color: var(--accent);
     }
     
     .pe-btn--primary:hover {
-        background: #333;
-        border-color: #333;
+        background: linear-gradient(135deg, var(--accent-strong), #4338ca);
+        border-color: var(--accent-strong);
         transform: translateY(-1px);
         box-shadow: var(--shadow-sm);
     }
@@ -515,21 +517,21 @@
     }
     
     .pe-btn--ghost:hover {
-        border-color: var(--ink-soft);
-        color: var(--ink);
-        background: var(--paper);
+        border-color: var(--accent);
+        color: var(--accent-strong);
+        background: var(--accent-dim);
         transform: translateY(-1px);
     }
     
     .pe-btn--danger {
         background: transparent;
-        color: var(--accent);
+        color: #e11d48;
         border-color: var(--accent-dim);
     }
     
     .pe-btn--danger:hover {
-        background: var(--accent-dim);
-        border-color: var(--accent);
+        background: #fff1f2;
+        border-color: #e11d48;
     }
 
     /* Spinner */
