@@ -32,15 +32,24 @@ function base_url(string $path = ''): string
     static $baseUrl = null;
     
     if ($baseUrl === null) {
-        $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://';
-        $host = $_SERVER['HTTP_HOST'];
-        $scriptName = $_SERVER['SCRIPT_NAME'];
-        $basePath = rtrim(dirname($scriptName), '/\\');
-        
-        // Remove /public from the path if present
-        $basePath = str_replace('/public', '', $basePath);
-        
-        $baseUrl = $protocol . $host . $basePath;
+        $configuredBaseUrl = rtrim((string) (getenv('APP_URL') ?: app_config('base_url', '')), '/');
+
+        if ($configuredBaseUrl !== '' && !str_contains($configuredBaseUrl, 'localhost')) {
+            $baseUrl = $configuredBaseUrl;
+        } else {
+            $isHttps = (
+                (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+                || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+            );
+            $protocol = $isHttps ? 'https://' : 'http://';
+            $host = $_SERVER['HTTP_HOST'] ?? ($_SERVER['VERCEL_URL'] ?? 'localhost');
+            $scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+            $basePath = rtrim(dirname($scriptName), '/\\');
+
+            // Normalize local/public entrypoints and Vercel api entrypoints.
+            $basePath = preg_replace('#/(public|api)$#', '', $basePath) ?? $basePath;
+            $baseUrl = rtrim($protocol . $host . $basePath, '/');
+        }
     }
     
     if (empty($path)) {
