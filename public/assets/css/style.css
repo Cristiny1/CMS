@@ -1,0 +1,215 @@
+/* =========================
+   NAVBAR (MODERN GLASS HOME STYLE)
+========================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+
+    height: var(--nav-h);
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(148,163,184,.2);
+
+    box-shadow: 0 6px 20px rgba(0,0,0,.04);
+}
+
+/* =========================
+   FEED GRID (RESPONSIVE MODERN)
+========================= */
+.feed-wrap {
+    max-width: 900px;
+    margin: 40px auto 80px;
+    padding: 0 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* =========================
+   POST CARD (MODERN FLEX LAYOUT)
+========================= */
+.post-card {
+    display: flex;
+    gap: 0;
+
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--trans);
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* IMAGE (fluid instead of fixed width) */
+.post-img {
+    flex: 0 0 38%;
+    min-height: 220px;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.post-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.post-card:hover .post-img img {
+    transform: scale(1.06);
+}
+
+/* BODY */
+.post-body {
+    flex: 1;
+    padding: 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* =========================
+   TITLE (MORE PREMIUM LOOK)
+========================= */
+.post-title {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: var(--ink);
+}
+
+.post-title:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   META
+========================= */
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.post-meta .cat-badge {
+    background: rgba(79,70,229,.1);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* =========================
+   EXCERPT
+========================= */
+.post-excerpt {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =========================
+   READ MORE LINK
+========================= */
+.read-link {
+    margin-top: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    transition: var(--trans);
+}
+
+.read-link:hover {
+    gap: 10px;
+}
+
+/* =========================
+   EMPTY STATE (CLEAN)
+========================= */
+.empty-state {
+    text-align: center;
+    padding: 90px 20px;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 46px;
+    opacity: .4;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER (SOFT)
+========================= */
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 26px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .post-card {
+        flex-direction: column !important;
+    }
+
+    .post-img {
+        flex: none;
+        width: 100%;
+        min-height: 180px;
+    }
+
+    .post-body {
+        padding: 18px;
+    }
+
+    .navbar {
+        padding: 0 14px;
+    }
+
+    .nav-cats {
+        display: none;
+    }
+}

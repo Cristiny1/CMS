@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Let real files and folders like /uploads be served directly,
+# but still rewrite the app root (/CMS1/) into /public.
+RewriteCond %{REQUEST_URI} !^/CMS1/?$
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Redirect app requests to public/ without showing /public/ in the URL
+RewriteCond %{REQUEST_URI} !^/CMS1/public/
+RewriteRule ^(.*)$ /CMS1/public/$1 [L]

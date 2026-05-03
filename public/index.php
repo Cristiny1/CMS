@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+$appConfig = require dirname(__DIR__) . '/config/app.php';
+session_name((string) $appConfig['session_name']);
+session_start();
+
+require dirname(__DIR__) . '/helpers/helpers.php';
+
+spl_autoload_register(static function (string $class): void {
+    $prefixes = [
+        'Core\\' => dirname(__DIR__) . '/core/',
+        'Controllers\\' => dirname(__DIR__) . '/controllers/',
+        'Models\\' => dirname(__DIR__) . '/models/',
+    ];
+
+    foreach ($prefixes as $prefix => $baseDir) {
+        if (! str_starts_with($class, $prefix)) {
+            continue;
+        }
+
+        $relativeClass = substr($class, strlen($prefix));
+        $path = $baseDir . str_replace('\\', '/', $relativeClass) . '.php';
+        if (file_exists($path)) {
+            require $path;
+        }
+    }
+});
+
+use Controllers\AuthController;
+use Controllers\CategoryController;
+use Controllers\CommentController;
+use Controllers\DashboardController;
+use Controllers\HomeController;
+use Controllers\PostController;
+use Controllers\PostEngagementController;
+use Controllers\ProfileController;
+use Core\Router;
+
+$router = new Router();
+
+// Public routes
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/search', [HomeController::class, 'search']);
+$router->get('/category/{slug}', [HomeController::class, 'category']);
+$router->get('/post/{slug}', [HomeController::class, 'show']);
+$router->post('/post/{id}/like', [PostEngagementController::class, 'like']);
+$router->post('/post/{id}/share', [PostEngagementController::class, 'share']);
+
+// Auth routes
+$router->get('/register', [AuthController::class, 'showRegister'], ['guest']);
+$router->post('/register', [AuthController::class, 'register'], ['guest']);
+$router->get('/login', [AuthController::class, 'showLogin'], ['guest']);
+$router->post('/login', [AuthController::class, 'login'], ['guest']);
+$router->post('/logout', [AuthController::class, 'logout'], ['auth']);
+
+// Dashboard
+$router->get('/dashboard', [DashboardController::class, 'index'], ['auth']);
+
+// Posts management
+$router->get('/posts', [PostController::class, 'index'], ['auth']);
+$router->get('/posts/create', [PostController::class, 'create'], ['auth']);
+$router->post('/posts/store', [PostController::class, 'store'], ['auth']);
+$router->get('/posts/{id}/edit', [PostController::class, 'edit'], ['auth']);
+$router->post('/posts/{id}/update', [PostController::class, 'update'], ['auth']);
+$router->post('/posts/{id}/delete', [PostController::class, 'delete'], ['auth']);
+
+// Categories management
+$router->get('/categories', [CategoryController::class, 'index'], ['auth']);
+$router->get('/categories/create', [CategoryController::class, 'create'], ['auth']);
+$router->post('/categories/store', [CategoryController::class, 'store'], ['auth']);
+$router->get('/categories/{id}/edit', [CategoryController::class, 'edit'], ['auth']);
+$router->post('/categories/{id}/update', [CategoryController::class, 'update'], ['auth']);
+$router->post('/categories/{id}/delete', [CategoryController::class, 'delete'], ['auth']);
+
+// Comments
+$router->post('/comments/store', [CommentController::class, 'store'], ['auth']);
+$router->post('/comments/{id}/delete', [CommentController::class, 'delete'], ['auth']);
+
+// Profile routes - MOVED BEFORE dispatch()
+$router->get('/profile', [ProfileController::class, 'index'], ['auth']);
+$router->get('/profile/edit', [ProfileController::class, 'edit'], ['auth']);
+$router->post('/profile/update', [ProfileController::class, 'update'], ['auth']);
+
+// Dispatch must be the LAST thing called
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
+// Profile routes
+$router->get('/profile', [ProfileController::class, 'index']);
+$router->post('/profile/update', [ProfileController::class, 'update']);
+
+// Profile routes
+$router->get('/profile', [\Controllers\ProfileController::class, 'index']);
+$router->post('/profile/update', [\Controllers\ProfileController::class, 'update']);
+$router->post('/profile/upload-avatar', [\Controllers\ProfileController::class, 'uploadAvatar']);
+$router->post('/profile/remove-avatar', [\Controllers\ProfileController::class, 'removeAvatar']);
+$router->post('/profile/change-password', [\Controllers\ProfileController::class, 'changePassword']);

@@ -1,0 +1,79 @@
+/* Modern auth styles - add to your main CSS file */
+.min-vh-70 {
+    min-height: 70vh;
+}
+
+/* Smooth transitions */
+.form-control, .btn, .card {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Floating label improvements */
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #0d6efd;
+}
+
+/* Button hover effects */
+.btn-primary:hover, .btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Password toggle button */
+.form-floating .btn-link {
+    padding: 0.75rem;
+    background: transparent;
+    border: none;
+}
+
+.form-floating .btn-link:hover {
+    color: #0d6efd !important;
+}
+
+/* Alert animations */
+.alert {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .min-vh-70 {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+}
+
+/* Custom checkbox (if needed) */
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* Loading state for buttons */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
