@@ -93,7 +93,7 @@ $router->post('/comments/store', [CommentController::class, 'store'], ['auth']);
 $router->post('/comments/{id}/delete', [CommentController::class, 'delete'], ['auth']);
 
 /* =========================
-   PROFILE (CLEAN - SINGLE VERSION)
+   PROFILE
 ========================= */
 $router->get('/profile', [ProfileController::class, 'index'], ['auth']);
 $router->get('/profile/edit', [ProfileController::class, 'edit'], ['auth']);
@@ -103,10 +103,25 @@ $router->post('/profile/remove-avatar', [ProfileController::class, 'removeAvatar
 $router->post('/profile/change-password', [ProfileController::class, 'changePassword'], ['auth']);
 
 /* =========================
-   DISPATCH (MUST BE LAST)
+   DISPATCH (VERCEL FIXED)
 ========================= */
-$uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
+/* Get request URI safely */
+$uri = $_SERVER['REQUEST_URI'] ?? '/';
+
+/* Remove query string (?x=1) */
+$uri = explode('?', $uri)[0];
+
+/* Fix Vercel /index.php or /public issues */
+$uri = str_replace('/public', '', $uri);
+$uri = str_replace('/index.php', '', $uri);
+
+/* Ensure root route is correct */
+if ($uri === '' || $uri === false) {
+    $uri = '/';
+}
+
+/* Dispatch request */
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'] ?? 'GET',
     $uri
